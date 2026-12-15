@@ -24,11 +24,17 @@ jobs:
         run: |
           python3 - <<'PY'
           import pathlib
+          import json
           files = [p for p in pathlib.Path("report").rglob("*") if p.is_file()]
           text = "FILES: " + ", ".join(str(p) for p in files) + "\n"
           for p in files:
-              if p.suffix in (".json", ".md", ".txt", ".yaml", ".yml"):
-                  text += f"\n=== {p}\n" + p.read_text(encoding="utf-8", errors="replace")
+              if p.suffix == ".json":
+                  d = json.loads(p.read_text(encoding="utf-8", errors="replace"))
+                  d.pop("build_log_tail", None)
+                  d.pop("project_dependencies", None)
+                  keys = ["status", "result", "phase", "errors", "warnings", "comparator_log_tail", "kernel_attempts", "challenge"]
+                  head = {k: d[k] for k in keys if k in d}
+                  text += f"\n=== {p} (top keys: {sorted(d)})\n" + json.dumps(head, indent=1)
           flat = text.replace("%", "%25").replace("\r", "").replace("\n", "%0A")
           size = 3500
           for i in range(0, min(len(flat), size * 9), size):
