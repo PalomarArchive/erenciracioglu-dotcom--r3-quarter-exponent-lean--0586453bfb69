@@ -1,0 +1,149 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Three-term progression-free sets of integers: an upper bound with exponent 1/4"
+  description: >-
+    A complete Lean 4 / Mathlib proof that every subset A of {1, ..., n} (n >= 100)
+    with no nontrivial three-term arithmetic progression satisfies
+    |A| <= n * exp(1 - (log n / log log n)^(1/4) / 10^1038). Equivalently
+    r_3(n) <= n * exp(-c (log n / log log n)^(1/4)) for an explicit absolute c > 0.
+    The argument is a density-increment proof in the Kelley–Meka framework
+    (almost-periodicity / sifting on Bohr sets with a modified potential and
+    accuracy bookkeeping), transferred to intervals through an odd-modulus cyclic
+    embedding. The published bounds of this shape have exponents 1/12
+    (Kelley–Meka 2023) and 1/9 (Bloom–Sisask 2023); unrefereed preprints claim 1/6
+    (Raghavan; Kiral). Behrend's construction shows the exponent cannot exceed 1/2.
+    No priority claim is made. The mathematics and the Lean development were
+    produced by an AI system (GPT-6.3 Astra) and have not been reviewed by a human
+    expert; see automation and review below.
+  authors:
+    - "Faruk Eren Çıracıoğlu"
+  license: "MIT"
+  responsible_maintainers:
+    - "Faruk Eren Çıracıoğlu"
+
+classification:
+  arxiv: ["math.CO", "math.NT"]
+  msc2020: ["11B25", "11B30"]
+
+sources:
+  - title: "Upper bound for three-term progression-free sets with exponent 1/4, first presented with this formalization"
+    type: original-proof
+    relationship: other
+    note: >-
+      Archived with the full development (and further Lean results) as
+      F. E. Çıracıoğlu, "Lean-verified results on progression-free sets" (v2.0),
+      Zenodo, DOI 10.5281/zenodo.25229180, 15 Dec 2026.
+  - title: "Strong bounds for 3-progressions"
+    authors: ["Zander Kelley", "Raghu Meka"]
+    id: "arXiv:2302.05537"
+    type: article
+    location: "https://arxiv.org/abs/2302.05537"
+    relationship: background
+    note: "Framework (almost-periodicity and sifting) that the proof modifies; exponent 1/12."
+    author_endorsement: not-contacted
+  - title: "An improvement to the Kelley–Meka bounds on three-term arithmetic progressions"
+    authors: ["Thomas F. Bloom", "Olof Sisask"]
+    id: "arXiv:2309.02353"
+    type: article
+    location: "https://arxiv.org/abs/2309.02353"
+    relationship: background
+    note: "Exponent 1/9."
+    author_endorsement: not-contacted
+  - title: "Raghavan, arXiv:2603.27045 (Theorem 1.4)"
+    id: "arXiv:2603.27045"
+    type: preprint
+    location: "https://arxiv.org/abs/2603.27045"
+    relationship: background
+    note: "Unrefereed preprint claiming exponent 1/6 with a log log loss; the main comparison point for the sifting step."
+    author_endorsement: not-contacted
+  - title: "Removing a Logarithmic Loss in a Bound for Roth's Theorem"
+    authors: ["Berke Can Kiral"]
+    id: "aiXiv:2611.03316"
+    type: preprint
+    location: "https://aixiv.online/abs/2611.03316"
+    relationship: background
+    note: "Unrefereed claim of exponent 1/6 without the logarithmic loss."
+    author_endorsement: not-contacted
+  - title: "On sets of integers which contain no three terms in arithmetical progression"
+    authors: ["F. A. Behrend"]
+    type: article
+    location: "Proc. Nat. Acad. Sci. 32 (1946), 331-332"
+    relationship: background
+    note: "Lower-bound construction showing the exponent cannot exceed 1/2."
+    author_endorsement: n/a
+
+related_formalizations:
+  - id: "https://github.com/erenciracioglu-dotcom/progression-free-sets-lean"
+    relationship: other
+    note: >-
+      Original (non-module) version of the same development, with weaker exponents
+      2/11, 1/5 and 1/4 with a (log log n)^3 loss, and further results. This
+      repository repackages the part needed for the clean 1/4 theorem in Lean's
+      module system for Palomar; proofs are otherwise unchanged.
+
+status:
+  scope: >-
+    The Challenge theorem is the full advertised result for intervals {1, ..., n},
+    n >= 100, with explicit constants. Nothing is assumed beyond Mathlib. The
+    constant 10^1038 is far from optimal. No claim is formalized about k-term
+    progressions for k >= 4.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: autonomous
+      models: ["GPT-6.3 Astra (OpenAI)"]
+      framework: "Codex CLI, persistent mode"
+      tool_setup: >-
+        Unattended long-running agent on a local Windows PC with Lean 4.36.0 and
+        Mathlib; produced the mathematics, the written proof and the Lean
+        development without human mathematical input.
+      cost:
+        wall_time: "about two days of agent time (December 2026)"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: "High-level goal: work on Erdős problem #142 (asymptotics of r_k(N))."
+    - method: agent
+      models: ["Claude Opus 5.5 (Anthropic)"]
+      framework: "Claude (claude.ai) with remote access to the same PC"
+      tool_setup: >-
+        Independent audit: read the formal statements and definitions, rebuilt the
+        development from source in clean directories, rejected sorry, custom axioms
+        and native_decide; ported the files to the Lean module system and prepared
+        this submission.
+      cost:
+        wall_time: "a few hours"
+        spend_usd: "subscription-based"
+        hardware: "API-only plus the local machine"
+      prompting_notes: n/a
+  spend_usd: "subscription-based"
+  notes: >-
+    The human maintainer is not a mathematician; he ran the agents, approved
+    publication and is responsible for this submission. All mathematical content
+    is AI-generated.
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "Claude Opus 5.5 (Anthropic), independent rebuild and statement audit"
+  notes: >-
+    The Lean statement was checked against the informal claim and rebuilt from
+    source by a second AI system. No human expert has reviewed the mathematics.
+
+alignment:
+  namespace: "RothQuarter"
+  statements:
+    - source: "Main theorem (exponent 1/4 for r_3 on intervals)"
+      lean: "RothQuarter.interval"
+      module: "Challenge"
+      status: proved
+      note: "Proved in Solution by ShiftRoth.Pair.Optimize.Levels.interval (RothQuarter/AIInterval.lean)."
+
+acknowledgements: "Lean 4 and Mathlib; the Kelley–Meka and Bloom–Sisask papers for the framework."
