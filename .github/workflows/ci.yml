@@ -21,7 +21,9 @@ jobs:
           ruby-version: "3.3.12"
           bundler-cache: true
       - name: Validate formalization.yaml
-        run: ruby scripts/validate-formalization.rb
+        run: |
+          set -o pipefail
+          ruby scripts/validate-formalization.rb 2>&1 | while IFS= read -r l; do echo "::warning::$l"; done
       - name: Detect the repository licence
         run: |
           bundle exec licensee detect LICENSE --json --no-packages --no-readme > "$RUNNER_TEMP/license.json"
